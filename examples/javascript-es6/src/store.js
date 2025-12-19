@@ -98,7 +98,7 @@ export class Store {
             memoryStorage[this._dbName] = JSON.stringify(data);
 
             if (callback)
-                callback(JSON.parse(memoryStorage[this._dbName]).todos);
+                callback(todos);
         } else {
             // Generate an ID
             updateData.id = uniqueID++;
@@ -131,7 +131,7 @@ export class Store {
         memoryStorage[this._dbName] = JSON.stringify(data);
 
         if (callback)
-            callback(JSON.parse(memoryStorage[this._dbName]).todos);
+            callback(todos);
     }
 
     /**
@@ -140,10 +140,11 @@ export class Store {
      * @param {function} callback The callback to fire after dropping the data
      */
     drop(callback) {
-        memoryStorage[this._dbName] = JSON.stringify({ todos: [] });
+        const data = { todos: [] };
+        memoryStorage[this._dbName] = JSON.stringify(data);
 
         if (callback)
-            callback(JSON.parse(memoryStorage[this._dbName]).todos);
+            callback(data.todos);
     }
 }
 
