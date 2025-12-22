@@ -10,8 +10,8 @@ export function Main({ todos, dispatch }) {
     const { pathname: route } = useLocation();
 
     const visibleTodos = useMemo(
-        () =>
-            todos.filter((todo) => {
+        () => {
+            const filtered = todos.filter((todo) => {
                 if (route === "/active")
                     return !todo.completed;
 
@@ -19,7 +19,15 @@ export function Main({ todos, dispatch }) {
                     return todo.completed;
 
                 return todo;
-            }),
+            });
+
+            return filtered.sort((a, b) => {
+                if (!a.dueDate && !b.dueDate) return 0;
+                if (!a.dueDate) return 1;
+                if (!b.dueDate) return -1;
+                return new Date(b.dueDate) - new Date(a.dueDate);
+            });
+        },
         [todos, route]
     );
 

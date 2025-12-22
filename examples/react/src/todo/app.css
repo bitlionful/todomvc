@@ -22,3 +22,138 @@ but useful for people who use screen readers */
 .toggle-all-label {
     pointer-events: none;
 }
+
+/* Due date styles */
+.due-date-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 4px;
+}
+
+.due-date-input {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.quick-date-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.quick-date-btn {
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.2s;
+}
+
+.quick-date-btn:hover {
+    background: #e6e6e6;
+}
+
+.quick-date-btn.clear-btn {
+    background: #ffebee;
+    border-color: #ffcdd2;
+    color: #c62828;
+}
+
+.quick-date-btn.clear-btn:hover {
+    background: #ffcdd2;
+}
+
+/* Due date display in item */
+.due-date {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 10px;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: #888;
+    background: #f5f5f5;
+    border-radius: 4px;
+}
+
+.due-date.overdue {
+    color: #c62828;
+    background: #ffebee;
+    font-weight: bold;
+}
+
+.due-date.near-due {
+    color: #ef6c00;
+    background: #fff3e0;
+    font-weight: bold;
+}
+
+.due-date-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.due-date-text {
+    font-size: 12px;
+}
+
+.due-date-relative {
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+/* Edit due date button */
+.edit-due-date {
+    display: none;
+    margin-left: 8px;
+    padding: 4px 8px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.view:hover .edit-due-date {
+    display: inline-block;
+}
+
+.edit-due-date:hover {
+    opacity: 1;
+}
+
+/* Due date edit container */
+.due-date-edit-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 10px;
+}
+
+.due-date-edit-container .due-date-input {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+.due-date-btn {
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.2s;
+}
+
+.due-date-btn:hover {
+    background: #e6e6e6;
+}
