@@ -51,7 +51,7 @@ export const Item = memo(function Item({ todo, dispatch, index }) {
     }, []);
 
     const handlePomodoroKeyDown = useCallback((e) => {
-        if (e.key === "Enter") {
+        if (e.key === "Enter" || e.key === "Escape") {
             setIsEditingPomodoro(false);
         }
     }, []);
