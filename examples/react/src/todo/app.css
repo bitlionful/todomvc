@@ -22,3 +22,76 @@ but useful for people who use screen readers */
 .toggle-all-label {
     pointer-events: none;
 }
+
+/* Pomodoro input styles for new todo */
+.pomodoro-input-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-top: 1px solid #e6e6e6;
+}
+
+.pomodoro-label {
+    font-size: 20px;
+    cursor: default;
+}
+
+.pomodoro-input {
+    width: 60px;
+    padding: 4px 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.pomodoro-input:focus {
+    outline: none;
+    border-color: #af5b5e;
+    box-shadow: 0 0 2px rgba(175, 91, 94, 0.5);
+}
+
+/* Pomodoro display styles for todo items */
+.pomodoro-display {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.pomodoro-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    font-size: 14px;
+    color: #af5b5e;
+    background-color: #fef2f2;
+    border-radius: 12px;
+    transition: background-color 0.2s;
+}
+
+.pomodoro-badge:hover {
+    background-color: #fee2e2;
+}
+
+.pomodoro-edit-input {
+    width: 50px;
+    padding: 2px 6px;
+    font-size: 14px;
+    border: 1px solid #af5b5e;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.pomodoro-edit-input:focus {
+    outline: none;
+    box-shadow: 0 0 2px rgba(175, 91, 94, 0.5);
+}
+
+/* Adjust destroy button position to accommodate pomodoro display */
+.todo-list li .destroy {
+    right: 10px;
+}

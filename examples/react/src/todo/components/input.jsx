@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 
 const sanitize = (string) => {
     const map = {
@@ -17,7 +17,9 @@ const hasValidMin = (value, min) => {
     return value.length >= min;
 };
 
-export function Input({ onSubmit, placeholder, label, defaultValue, onBlur }) {
+export function Input({ onSubmit, placeholder, label, defaultValue, onBlur, showPomodoroInput = false }) {
+    const [pomodoroCount, setPomodoroCount] = useState(1);
+
     const handleBlur = useCallback(() => {
         if (onBlur)
             onBlur();
@@ -31,12 +33,24 @@ export function Input({ onSubmit, placeholder, label, defaultValue, onBlur }) {
                 if (!hasValidMin(value, 2))
                     return;
 
-                onSubmit(sanitize(value));
+                if (showPomodoroInput) {
+                    onSubmit(sanitize(value), pomodoroCount);
+                } else {
+                    onSubmit(sanitize(value));
+                }
                 e.target.value = "";
+                setPomodoroCount(1);
             }
         },
-        [onSubmit]
+        [onSubmit, showPomodoroInput, pomodoroCount]
     );
+
+    const handlePomodoroChange = useCallback((e) => {
+        const value = parseInt(e.target.value, 10);
+        if (!isNaN(value) && value >= 0) {
+            setPomodoroCount(value);
+        }
+    }, []);
 
     return (
         <div className="input-container">
@@ -44,6 +58,21 @@ export function Input({ onSubmit, placeholder, label, defaultValue, onBlur }) {
             <label className="visually-hidden" htmlFor="todo-input">
                 {label}
             </label>
+            {showPomodoroInput && (
+                <div className="pomodoro-input-container">
+                    <label htmlFor="pomodoro-input" className="pomodoro-label">🍅</label>
+                    <input
+                        type="number"
+                        id="pomodoro-input"
+                        className="pomodoro-input"
+                        min="0"
+                        max="99"
+                        value={pomodoroCount}
+                        onChange={handlePomodoroChange}
+                        data-testid="pomodoro-input"
+                    />
+                </div>
+            )}
         </div>
     );
 }

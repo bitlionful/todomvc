@@ -45,9 +45,17 @@ function nanoid(size = 21) {
 export const todoReducer = (state, action) => {
     switch (action.type) {
         case ADD_ITEM:
-            return state.concat({ id: nanoid(), title: action.payload.title, completed: false });
+            return state.concat({ id: nanoid(), title: action.payload.title, completed: false, pomodoroCount: action.payload.pomodoroCount || 0 });
         case UPDATE_ITEM:
-            return state.map((todo) => (todo.id === action.payload.id ? { ...todo, title: action.payload.title } : todo));
+            return state.map((todo) => {
+                if (todo.id === action.payload.id) {
+                    const updates = { ...todo };
+                    if (action.payload.title !== undefined) updates.title = action.payload.title;
+                    if (action.payload.pomodoroCount !== undefined) updates.pomodoroCount = action.payload.pomodoroCount;
+                    return updates;
+                }
+                return todo;
+            });
         case REMOVE_ITEM:
             return state.filter((todo) => todo.id !== action.payload.id);
         case TOGGLE_ITEM:
